@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block titulo %}Dashboard - T&R{% endblock %}
+{% block contenido %}
+<div class="dashboard">
+  <h2>Panel de Administración</h2>
+  <p>Bienvenido, <strong>{{ session.usuario }}</strong>. Aquí tienes el resumen del sistema.</p>
+
+  <!-- TARJETAS DE RESUMEN -->
+  <div class="dashboard-grid">
+    <a href="{{ url_for('productos_lista') }}" class="dash-card">
+      <span class="dash-icono">🔧</span>
+      <h3>Productos</h3>
+      <p class="dash-numero">{{ total_productos }}</p>
+      <p>maquinarias registradas</p>
+    </a>
+    <a href="{{ url_for('servicios_lista') }}" class="dash-card">
+      <span class="dash-icono">⚙️</span>
+      <h3>Servicios</h3>
+      <p class="dash-numero">{{ total_servicios }}</p>
+      <p>servicios disponibles</p>
+    </a>
+    <a href="{{ url_for('clientes_lista') }}" class="dash-card">
+      <span class="dash-icono">👥</span>
+      <h3>Clientes</h3>
+      <p class="dash-numero">{{ total_clientes }}</p>
+      <p>clientes registrados</p>
+    </a>
+  </div>
+
+  <!-- SECCIÓN INFERIOR: stock bajo + últimos clientes -->
+  <div class="dash-inferior">
+
+    <!-- STOCK BAJO -->
+    <div class="dash-panel">
+      <h3>⚠️ Stock Bajo (≤ 2 unidades)</h3>
+      {% if stock_bajo %}
+        <table class="tabla">
+          <thead>
+            <tr><th>Maquinaria</th><th>Stock</th></tr>
+          </thead>
+          <tbody>
+            {% for item in stock_bajo %}
+            <tr>
+              <td>{{ item.nombre }}</td>
+              <td style="color:#e87722; font-weight:bold;">{{ item.stock }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="dash-ok">✅ Todo el stock está en buen nivel.</p>
+      {% endif %}
+    </div>
+
+    <!-- ÚLTIMOS CLIENTES -->
+    <div class="dash-panel">
+      <h3>🕐 Últimos Clientes Registrados</h3>
+      {% if ultimos_clientes %}
+        <table class="tabla">
+          <thead>
+            <tr><th>Nombre</th><th>Teléfono</th><th>Email</th></tr>
+          </thead>
+          <tbody>
+            {% for c in ultimos_clientes %}
+            <tr>
+              <td>{{ c.nombre }}</td>
+              <td>{{ c.telefono }}</td>
+              <td>{{ c.email }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p>No hay clientes registrados aún.</p>
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+{% endblock %}
